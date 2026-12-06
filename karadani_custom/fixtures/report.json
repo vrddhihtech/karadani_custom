@@ -1,0 +1,433 @@
+[
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": null,
+  "modified": "2018-02-19 12:03:53.902167",
+  "module": "Karadani Custom",
+  "name": "Item Balance (Simple)",
+  "prepared_report": 0,
+  "query": "select a.item_code as \"Item:Link/Item:120\",\n\t  a.item_name as \"Item Name::150\",\n\t  a.item_group as \"Item Group:Link/Item Group:120\",\n\t  a.brand as \"Brand:Link/Brand:120\",\n\t  a.description as \"Description::150\",\n\t  b.warehouse as \"Warehouse:Link/Warehouse:120\",\n\t  b.actual_qty as \"Balance Qty:Float:140\"\n from `tabItem` a left join `tabBin` b\n ON a.item_code = b.item_code",
+  "ref_doctype": "Bin",
+  "reference_report": null,
+  "report_name": "Item Balance (Simple)",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Stock User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 1,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "company",
+    "fieldtype": "Link",
+    "label": "Company",
+    "mandatory": 1,
+    "options": "Company",
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": null,
+  "modified": "2025-08-28 19:06:54.273322",
+  "module": "Karadani Custom",
+  "name": "Trial Balance (Simple)",
+  "prepared_report": 0,
+  "query": "select fiscal_year as \"Fiscal Year:Data:80\",\n\tcompany as \"Company:Data:220\",\n\tposting_date as \"Posting Date:Date:100\",\n\taccount as \"Account:Data:380\",\n\tsum(debit) as \"Debit:Currency:140\",\n\tsum(credit) as \"Credit:Currency:140\",\n\tfinance_book as \"Finance Book:Link/Finance Book:140\"\nfrom `tabGL Entry`\nwhere is_cancelled = 0 and company = %(company)s\ngroup by fiscal_year, company, posting_date, account\norder by fiscal_year, company, posting_date, account",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "report_name": "Trial Balance (Simple)",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[],\"fields\":[[\"name\",\"Opportunity\"],[\"docstatus\",\"Opportunity\"],[\"opportunity_from\",\"Opportunity\"],[\"party_name\",\"Opportunity\"],[\"title\",\"Opportunity\"],[\"status\",\"Opportunity\"],[\"sales_stage\",\"Opportunity\"],[\"custom_to_discuss\",\"Opportunity\"],[\"expected_closing\",\"Opportunity\"],[\"custom_enq_for\",\"Opportunity\"],[\"opportunity_amount\",\"Opportunity\"]],\"order_by\":\"`tabOpportunity`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"opportunity_from\":120,\"party_name\":120,\"title\":120,\"status\":120,\"sales_stage\":120,\"custom_to_discuss\":234,\"expected_closing\":120,\"custom_enq_for\":262,\"opportunity_amount\":173},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2026-05-06 09:51:13.406961",
+  "module": "Karadani Custom",
+  "name": "Custom Opportunity",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Opportunity",
+  "reference_report": null,
+  "report_name": "Custom Opportunity",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[[\"Lead\",\"status\",\"in\",[\"Lead\",\"Replied\",\"Opportunity\",\"Awaited\",null]]],\"fields\":[[\"name\",\"Lead\"],[\"docstatus\",\"Lead\"],[\"title\",\"Lead\"],[\"job_title\",\"Lead\"],[\"modified\",\"Lead\"],[\"lead_owner\",\"Lead\"],[\"status\",\"Lead\"],[\"email_id\",\"Lead\"],[\"mobile_no\",\"Lead\"],[\"company_name\",\"Lead\"],[\"territory\",\"Lead\"],[\"utm_source\",\"Lead\"],[\"custom_enq_for\",\"Lead\"]],\"order_by\":\"`tabLead`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"title\":120,\"job_title\":120,\"modified\":120,\"lead_owner\":120,\"status\":120,\"email_id\":120,\"mobile_no\":120,\"company_name\":120,\"territory\":120,\"utm_source\":120,\"custom_enq_for\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2026-05-05 23:15:53.851097",
+  "module": "Karadani Custom",
+  "name": "Lead Status Report",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Lead",
+  "reference_report": null,
+  "report_name": "Lead Status Report",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[[\"Quotation\",\"grand_total\",\">=\",2000000],[\"Quotation\",\"status\",\"!=\",\"Cancelled\"]],\"fields\":[[\"name\",\"Quotation\"],[\"docstatus\",\"Quotation\"],[\"transaction_date\",\"Quotation\"],[\"valid_till\",\"Quotation\"],[\"quotation_to\",\"Quotation\"],[\"party_name\",\"Quotation\"],[\"customer_name\",\"Quotation\"],[\"contact_person\",\"Quotation\"],[\"contact_mobile\",\"Quotation\"],[\"territory\",\"Quotation\"],[\"grand_total\",\"Quotation\"],[\"status\",\"Quotation\"],[\"company\",\"Quotation\"],[\"custom_full_name\",\"Quotation\"]],\"order_by\":\"`tabQuotation`.`creation` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"transaction_date\":100,\"valid_till\":120,\"quotation_to\":120,\"party_name\":120,\"customer_name\":120,\"contact_person\":120,\"contact_mobile\":120,\"territory\":120,\"grand_total\":200,\"status\":120,\"company\":150,\"custom_full_name\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2026-05-06 09:18:52.983548",
+  "module": "Karadani Custom",
+  "name": "Quotes above 20L INR",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Quotation",
+  "reference_report": null,
+  "report_name": "Quotes above 20L INR",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Maintenance Manager"
+   },
+   {
+    "role": "Maintenance User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[[\"Quotation\",\"grand_total\",\">=\",2000000],[\"Quotation\",\"status\",\"!=\",\"Cancelled\"],[\"Quotation\",\"amended_from\",\"is\",\"set\"]],\"fields\":[[\"name\",\"Quotation\"],[\"docstatus\",\"Quotation\"],[\"transaction_date\",\"Quotation\"],[\"valid_till\",\"Quotation\"],[\"quotation_to\",\"Quotation\"],[\"party_name\",\"Quotation\"],[\"customer_name\",\"Quotation\"],[\"contact_person\",\"Quotation\"],[\"contact_mobile\",\"Quotation\"],[\"territory\",\"Quotation\"],[\"grand_total\",\"Quotation\"],[\"status\",\"Quotation\"],[\"company\",\"Quotation\"],[\"custom_full_name\",\"Quotation\"]],\"order_by\":\"`tabQuotation`.`creation` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"transaction_date\":100,\"valid_till\":120,\"quotation_to\":120,\"party_name\":120,\"customer_name\":120,\"contact_person\":120,\"contact_mobile\":120,\"territory\":120,\"grand_total\":200,\"status\":120,\"company\":150,\"custom_full_name\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2026-05-06 09:23:42.315534",
+  "module": "Karadani Custom",
+  "name": "Amended Quotes",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Quotation",
+  "reference_report": null,
+  "report_name": "Amended Quotes",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Maintenance Manager"
+   },
+   {
+    "role": "Maintenance User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[[\"Lead\",\"status\",\"in\",[\"Lead\",\"Replied\",\"Opportunity\",\"Awaited\",null]]],\"fields\":[[\"name\",\"Lead\"],[\"docstatus\",\"Lead\"],[\"title\",\"Lead\"],[\"job_title\",\"Lead\"],[\"modified\",\"Lead\"],[\"lead_owner\",\"Lead\"],[\"status\",\"Lead\"],[\"email_id\",\"Lead\"],[\"mobile_no\",\"Lead\"],[\"company_name\",\"Lead\"],[\"territory\",\"Lead\"],[\"utm_source\",\"Lead\"],[\"custom_enq_for\",\"Lead\"]],\"order_by\":\"`tabLead`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"title\":120,\"job_title\":120,\"modified\":120,\"lead_owner\":120,\"status\":120,\"email_id\":120,\"mobile_no\":120,\"company_name\":120,\"territory\":120,\"utm_source\":120,\"custom_enq_for\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2026-09-24 08:09:26.752358",
+  "module": "Karadani Custom",
+  "name": "Lead (Lead, Opp, Replied, Awaited)",
+  "prepared_report": 0,
+  "query": "SELECT\r\n    CONCAT('<a href=\"https://karadani.vrddhih.com/app/lead/', l.name, '\">', l.name, '</a>') AS `Lead ID:Data:160`,\r\n    l.title             AS `Title:Data:160`,\r\n    l.job_title         AS `Job Title:Data:120`,\r\n    l.modified          AS `Modified:Datetime:140`,\r\n    l.lead_owner        AS `Lead Owner:Link/User:140`,\r\n    l.status            AS `Status:Data:100`,\r\n    l.email_id          AS `Email:Data:180`,\r\n    l.mobile_no         AS `Mobile:Data:120`,\r\n    l.company_name      AS `Company:Data:160`,\r\n    l.territory         AS `Territory:Link/Territory:120`,\r\n    l.utm_source        AS `Source:Data:120`,\r\n    l.custom_enq_for    AS `Enquiry For:Data:140`\r\nFROM `tabLead` l\r\nWHERE (l.status IN ('Lead', 'Replied', 'Opportunity', 'Awaited') OR l.status IS NULL)\r\nORDER BY l.modified DESC",
+  "ref_doctype": "Lead",
+  "reference_report": null,
+  "report_name": "Lead (Lead, Opp, Replied, Awaited)",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"columns\":[{\"label\":\"Invoice\",\"fieldname\":\"invoice\",\"fieldtype\":\"Link\",\"options\":\"Sales Invoice\",\"width\":150,\"id\":\"invoice\",\"name\":\"Invoice\",\"editable\":false,\"compareValue\":null},{\"label\":\"Item Group\",\"fieldname\":\"item_group\",\"fieldtype\":\"Link\",\"options\":\"Item Group\",\"width\":120,\"id\":\"item_group\",\"name\":\"Item Group\",\"editable\":false,\"compareValue\":null},{\"label\":\"Item Code\",\"fieldname\":\"item_code\",\"fieldtype\":\"Link\",\"options\":\"Item\",\"width\":120,\"id\":\"item_code\",\"name\":\"Item Code\",\"editable\":false,\"compareValue\":null},{\"label\":\"Item Name\",\"fieldname\":\"item_name\",\"fieldtype\":\"Data\",\"width\":120,\"id\":\"item_name\",\"name\":\"Item Name\",\"editable\":false,\"compareValue\":null},{\"label\":\"Posting Date\",\"fieldname\":\"posting_date\",\"fieldtype\":\"Date\",\"width\":120,\"id\":\"posting_date\",\"name\":\"Posting Date\",\"editable\":false},{\"label\":\"Customer Group\",\"fieldname\":\"customer_group\",\"fieldtype\":\"Link\",\"options\":\"Customer Group\",\"width\":120,\"id\":\"customer_group\",\"name\":\"Customer Group\",\"editable\":false,\"compareValue\":null},{\"label\":\"Customer\",\"fieldname\":\"customer\",\"fieldtype\":\"Link\",\"options\":\"Customer\",\"width\":120,\"id\":\"customer\",\"name\":\"Customer\",\"editable\":false,\"compareValue\":null},{\"label\":\"Customer Name\",\"fieldname\":\"customer_name\",\"fieldtype\":\"Data\",\"width\":120,\"id\":\"customer_name\",\"name\":\"Customer Name\",\"editable\":false,\"compareValue\":null},{\"label\":\"Receivable Account\",\"fieldname\":\"debit_to\",\"fieldtype\":\"Link\",\"options\":\"Account\",\"width\":80,\"id\":\"debit_to\",\"name\":\"Receivable Account\",\"editable\":false,\"compareValue\":null},{\"label\":\"Mode Of Payment\",\"fieldname\":\"mode_of_payment\",\"fieldtype\":\"Data\",\"width\":120,\"id\":\"mode_of_payment\",\"name\":\"Mode Of Payment\",\"editable\":false,\"compareValue\":null},{\"label\":\"Territory\",\"fieldname\":\"territory\",\"fieldtype\":\"Link\",\"options\":\"Territory\",\"width\":80,\"id\":\"territory\",\"name\":\"Territory\",\"editable\":false,\"compareValue\":null},{\"label\":\"Project\",\"fieldname\":\"project\",\"fieldtype\":\"Link\",\"options\":\"Project\",\"width\":80,\"id\":\"project\",\"name\":\"Project\",\"editable\":false,\"compareValue\":null},{\"label\":\"Company\",\"fieldname\":\"company\",\"fieldtype\":\"Link\",\"options\":\"Company\",\"width\":80,\"id\":\"company\",\"name\":\"Company\",\"editable\":false,\"compareValue\":null},{\"label\":\"Sales Order\",\"fieldname\":\"sales_order\",\"fieldtype\":\"Link\",\"options\":\"Sales Order\",\"width\":100,\"id\":\"sales_order\",\"name\":\"Sales Order\",\"editable\":false,\"compareValue\":null},{\"label\":\"Delivery Note\",\"fieldname\":\"delivery_note\",\"fieldtype\":\"Link\",\"options\":\"Delivery Note\",\"width\":100,\"id\":\"delivery_note\",\"name\":\"Delivery Note\",\"editable\":false,\"compareValue\":null},{\"label\":\"Income Account\",\"fieldname\":\"income_account\",\"fieldtype\":\"Link\",\"options\":\"Account\",\"width\":100,\"id\":\"income_account\",\"name\":\"Income Account\",\"editable\":false,\"compareValue\":null},{\"label\":\"Cost Center\",\"fieldname\":\"cost_center\",\"fieldtype\":\"Link\",\"options\":\"Cost Center\",\"width\":100,\"id\":\"cost_center\",\"name\":\"Cost Center\",\"editable\":false,\"compareValue\":null},{\"label\":\"Stock Qty\",\"fieldname\":\"stock_qty\",\"fieldtype\":\"Float\",\"width\":100,\"id\":\"stock_qty\",\"name\":\"Stock Qty\",\"editable\":false,\"compareValue\":null},{\"label\":\"Stock UOM\",\"fieldname\":\"stock_uom\",\"fieldtype\":\"Link\",\"options\":\"UOM\",\"width\":100,\"id\":\"stock_uom\",\"name\":\"Stock UOM\",\"editable\":false,\"compareValue\":null},{\"label\":\"Rate\",\"fieldname\":\"rate\",\"fieldtype\":\"Float\",\"options\":\"currency\",\"width\":100,\"id\":\"rate\",\"name\":\"Rate\",\"editable\":false,\"compareValue\":null},{\"label\":\"Amount\",\"fieldname\":\"amount\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"amount\",\"name\":\"Amount\",\"editable\":false,\"compareValue\":null},{\"label\":\"CGST Rate\",\"fieldname\":\"cgst_rate\",\"fieldtype\":\"Float\",\"width\":100,\"id\":\"cgst_rate\",\"name\":\"CGST Rate\",\"editable\":false,\"compareValue\":null},{\"label\":\"CGST Amount\",\"fieldname\":\"cgst_amount\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"cgst_amount\",\"name\":\"CGST Amount\",\"editable\":false,\"compareValue\":null},{\"label\":\"IGST Rate\",\"fieldname\":\"igst_rate\",\"fieldtype\":\"Float\",\"width\":100,\"id\":\"igst_rate\",\"name\":\"IGST Rate\",\"editable\":false,\"compareValue\":null},{\"label\":\"IGST Amount\",\"fieldname\":\"igst_amount\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"igst_amount\",\"name\":\"IGST Amount\",\"editable\":false,\"compareValue\":null},{\"label\":\"Packing Cost (S) Rate\",\"fieldname\":\"packing_cost_(s)_rate\",\"fieldtype\":\"Float\",\"width\":100,\"id\":\"packing_cost_(s)_rate\",\"name\":\"Packing Cost (S) Rate\",\"editable\":false,\"compareValue\":null},{\"label\":\"Packing Cost (S) Amount\",\"fieldname\":\"packing_cost_(s)_amount\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"packing_cost_(s)_amount\",\"name\":\"Packing Cost (S) Amount\",\"editable\":false,\"compareValue\":null},{\"label\":\"SGST Rate\",\"fieldname\":\"sgst_rate\",\"fieldtype\":\"Float\",\"width\":100,\"id\":\"sgst_rate\",\"name\":\"SGST Rate\",\"editable\":false,\"compareValue\":null},{\"label\":\"SGST Amount\",\"fieldname\":\"sgst_amount\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"sgst_amount\",\"name\":\"SGST Amount\",\"editable\":false,\"compareValue\":null},{\"label\":\"Transport Service (S) Rate\",\"fieldname\":\"transport_service_(s)_rate\",\"fieldtype\":\"Float\",\"width\":100,\"id\":\"transport_service_(s)_rate\",\"name\":\"Transport Service (S) Rate\",\"editable\":false,\"compareValue\":null},{\"label\":\"Transport Service (S) Amount\",\"fieldname\":\"transport_service_(s)_amount\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"transport_service_(s)_amount\",\"name\":\"Transport Service (S) Amount\",\"editable\":false,\"compareValue\":null},{\"label\":\"Total Tax\",\"fieldname\":\"total_tax\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"total_tax\",\"name\":\"Total Tax\",\"editable\":false,\"compareValue\":null},{\"label\":\"Total Other Charges\",\"fieldname\":\"total_other_charges\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"total_other_charges\",\"name\":\"Total Other Charges\",\"editable\":false,\"compareValue\":null},{\"label\":\"Total\",\"fieldname\":\"total\",\"fieldtype\":\"Currency\",\"options\":\"currency\",\"width\":100,\"id\":\"total\",\"name\":\"Total\",\"editable\":false,\"compareValue\":null}],\"filters\":{\"from_date\":\"2026-08-30\",\"to_date\":\"2026-09-30\",\"company\":\"Karadani Engineering Private Limited\"}}",
+  "letter_head": null,
+  "modified": "2026-09-30 11:03:16.586666",
+  "module": "Karadani Custom",
+  "name": "Custom Item-wise Sales Register",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Sales Invoice",
+  "reference_report": "Item-wise Sales Register",
+  "report_name": "Custom Item-wise Sales Register",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Employee Self Service"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": "frappe.query_reports[\"Sales Pipeline Tracking\"] = {\n    filters: [\n        {\n            fieldname: \"from_date\", label: __(\"From Date\"), fieldtype: \"Date\", reqd: 1,\n            default: frappe.defaults.get_user_default(\"year_start_date\") || frappe.datetime.year_start(),\n        },\n        {\n            fieldname: \"to_date\", label: __(\"To Date\"), fieldtype: \"Date\", reqd: 1,\n            default: frappe.datetime.get_today(),\n        },\n        {\n            fieldname: \"view\", label: __(\"View\"), fieldtype: \"Select\", reqd: 1,\n            options: \"Person-wise\\nParty-wise\\nRevision Detail\", default: \"Person-wise\",\n        },\n        {\n            fieldname: \"person\", label: __(\"Sales Person\"), fieldtype: \"Link\", options: \"Sales Person\",\n            get_query: () => ({ filters: { is_group: 0 } }),\n        },\n        { fieldname: \"party_type\", label: __(\"Party Type\"), fieldtype: \"Select\", options: \"\\nLead\\nCustomer\" },\n        {\n            fieldname: \"party\", label: __(\"Party\"), fieldtype: \"Dynamic Link\", options: \"party_type\",\n            get_query: () => {\n                if (!frappe.query_report.get_filter_value(\"party_type\")) {\n                    frappe.throw(__(\"Select Party Type first\"));\n                }\n            },\n        },\n    ],\n};\n",
+  "json": null,
+  "letter_head": null,
+  "modified": "2026-12-03 15:01:40.235524",
+  "module": "Karadani Custom",
+  "name": "Sales Pipeline Tracking",
+  "prepared_report": 1,
+  "query": null,
+  "ref_doctype": "Quotation",
+  "reference_report": null,
+  "report_name": "Sales Pipeline Tracking",
+  "report_script": "# Sales Pipeline Tracking (v4: credited by Sales Person; Person-wise has Target vs Order Value) - Script Report (non-standard). Runs in Frappe's safe_exec sandbox:\n# no functions / generator expressions / lambdas over outer names (separate locals); list comps only.\nf = filters\nfrom_date = frappe.utils.getdate(f.get(\"from_date\"))\nto_date = frappe.utils.getdate(f.get(\"to_date\"))\nview = f.get(\"view\") or \"Person-wise\"\nperson = f.get(\"person\")\nptype = f.get(\"party_type\")\nparty = f.get(\"party\")\n\n# Credit goes to the Sales Person on the document (Quotation Sales Team / Lead Sales Person), not the login.\nUNASSIGNED = \"(Unassigned)\"\nusers = {}\nfor s0 in frappe.db.sql(\"\"\"select sp.name, e.employee_name from `tabSales Person` sp\n                           left join `tabEmployee` e on e.name = sp.employee where sp.is_group = 0\"\"\", as_dict=True):\n    users[s0.name] = s0.employee_name or s0.name\nusers[UNASSIGNED] = \"Unassigned (no Sales Person on document)\"\nqteam = {}\nfor t in frappe.db.sql(\"\"\"select parent, sales_person, allocated_percentage from `tabSales Team`\n                          where parenttype = 'Quotation' order by parent, allocated_percentage desc, idx\"\"\", as_dict=True):\n    qteam.setdefault(t.parent, []).append([t.sales_person, frappe.utils.flt(t.allocated_percentage)])\n\n# ---------------- quotations -> revision chains (Cancel & Amend) ----------------\nqs = frappe.db.sql(\"\"\"select name, amended_from, owner, transaction_date, docstatus, status,\n                             quotation_to, party_name, customer_name\n                      from `tabQuotation`\"\"\", as_dict=True)\nbyname = {}\nfor q in qs:\n    byname[q.name] = q\n\nroot = {}\ndepth = {}\nfor q in qs:\n    n = q.name\n    hops = 0\n    while hops < 50 and byname.get(n) and byname.get(n).amended_from and byname.get(byname.get(n).amended_from):\n        n = byname.get(n).amended_from\n        hops += 1\n    root[q.name] = n\n    depth[q.name] = hops\n\n# submitted sales orders created from quotations\nq_so = {}\nfor r in frappe.db.sql(\"\"\"select soi.prevdoc_docname q, so.name so, sum(soi.base_net_amount) amt\n                          from `tabSales Order Item` soi join `tabSales Order` so on so.name = soi.parent\n                          where so.docstatus = 1 and ifnull(soi.prevdoc_docname, '') != ''\n                          group by soi.prevdoc_docname, so.name\"\"\", as_dict=True):\n    q_so.setdefault(r.q, []).append([r.so, frappe.utils.flt(r.amt)])\n\nchains = {}\nfor q in qs:\n    chains.setdefault(root[q.name], []).append(q)\n\nall_ch = []\nfor rn in chains:\n    docs = chains[rn]\n    r0 = byname.get(rn)\n    if not [d for d in docs if d.docstatus >= 1]:\n        continue  # never submitted (drafts only)\n    live = [d for d in docs if d.docstatus != 2]\n    pool = live if live else docs\n    latest = pool[0]\n    for d in pool:\n        if depth[d.name] > depth[latest.name]:\n            latest = d\n    sos = []\n    for d in docs:\n        for s in q_so.get(d.name, []):\n            sos.append(s)\n    all_ch.append({\n        \"root\": rn, \"date\": r0.transaction_date,\n        \"team\": qteam.get(rn) or [[UNASSIGNED, 100.0]],\n        \"sps\": [t[0] for t in (qteam.get(rn) or [[UNASSIGNED, 100.0]])],\n        \"party_type\": r0.quotation_to, \"party\": r0.party_name, \"party_name\": r0.customer_name,\n        \"revisions\": len(docs) - 1, \"latest\": latest.name, \"latest_status\": latest.status,\n        \"converted\": 1 if sos else 0, \"sales_orders\": \", \".join([s[0] for s in sos]),\n        \"order_value\": sum([s[1] for s in sos]),\n        \"rev_docs\": [[d.name, [t[0] for t in (qteam.get(d.name) or [[UNASSIGNED, 100.0]])]] for d in docs if d.name != rn],\n    })\n\nquoted_leads = {}\nfor c in all_ch:\n    if c[\"party_type\"] == \"Lead\":\n        quoted_leads[c[\"party\"]] = 1\n\nch = [c for c in all_ch\n      if c[\"date\"] and c[\"date\"] >= from_date and c[\"date\"] <= to_date\n      and (not ptype or c[\"party_type\"] == ptype)\n      and (not party or c[\"party\"] == party)]\n\n# ---------------- leads ----------------\nleads = []\nif not ptype or ptype == \"Lead\":\n    leads = frappe.db.sql(\"\"\"select name, ifnull(sales_person, '') sales_person, status from `tabLead`\n                             where date(creation) between %(f)s and %(t)s\"\"\",\n                          {\"f\": from_date, \"t\": to_date}, as_dict=True)\n    if party:\n        leads = [l for l in leads if l.name == party]\n\nDEAD = [\"Not Relevant\", \"Junk Lead\", \"Do Not Contact\"]\ncolumns = []\nresult = []\nchart = None\n\n# ================= PERSON-WISE =================\nif view == \"Person-wise\":\n    P = {}\n    for l in leads:\n        k = l.sales_person or UNASSIGNED\n        P.setdefault(k, {\"leads\": 0, \"quoted\": 0, \"dead\": 0, \"conv_lead\": 0, \"prep\": 0, \"revs\": 0,\n                         \"revised\": 0, \"conv\": 0, \"val\": 0.0})\n        P[k][\"leads\"] = P[k][\"leads\"] + 1\n        if quoted_leads.get(l.name):\n            P[k][\"quoted\"] = P[k][\"quoted\"] + 1\n        if l.status in DEAD:\n            P[k][\"dead\"] = P[k][\"dead\"] + 1\n        if l.status == \"Converted\":\n            P[k][\"conv_lead\"] = P[k][\"conv_lead\"] + 1\n    for c in ch:\n        tot_pct = sum([t[1] for t in c[\"team\"]]) or 100.0\n        for t in c[\"team\"]:\n            k = t[0]\n            P.setdefault(k, {\"leads\": 0, \"quoted\": 0, \"dead\": 0, \"conv_lead\": 0, \"prep\": 0, \"revs\": 0,\n                             \"revised\": 0, \"conv\": 0, \"val\": 0.0})\n            P[k][\"prep\"] = P[k][\"prep\"] + 1\n            if c[\"revisions\"]:\n                P[k][\"revised\"] = P[k][\"revised\"] + 1\n            P[k][\"conv\"] = P[k][\"conv\"] + c[\"converted\"]\n            P[k][\"val\"] = P[k][\"val\"] + c[\"order_value\"] * (t[1] or 100.0) / tot_pct   # split by Contribution %\n        for d in c[\"rev_docs\"]:\n            for k in d[1]:\n                P.setdefault(k, {\"leads\": 0, \"quoted\": 0, \"dead\": 0, \"conv_lead\": 0, \"prep\": 0, \"revs\": 0,\n                                 \"revised\": 0, \"conv\": 0, \"val\": 0.0})\n                P[k][\"revs\"] = P[k][\"revs\"] + 1\n\n    # ---------------- targets (Sales Person > Sales Person Targets), prorated to the filter period ----------------\n    # Monthly Distribution on the target row decides each month's share (else 1/12); a partially covered month\n    # counts by days. If a person has a row for the root Item Group in a fiscal year, only that row is used\n    # (avoids double counting when item-group rows are also entered); otherwise their rows are summed.\n    p = {\"f\": from_date, \"t\": to_date}\n    fdate = from_date\n    tdate = to_date\n    MONTHS = [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\", \"august\", \"september\", \"october\", \"november\", \"december\"]\n    root_ig = frappe.db.sql(\"select name from `tabItem Group` where ifnull(parent_item_group,'')=''\")\n    root_ig = root_ig[0][0] if root_ig else \"All Item Groups\"\n    fys = frappe.db.sql(\"\"\"select name, year_start_date, year_end_date from `tabFiscal Year`\n                           where year_start_date <= %(t)s and year_end_date >= %(f)s\"\"\", p, as_dict=True)\n    fy_map = {}\n    for fy in fys:\n        fy_map[fy.name] = fy\n    dist = {}\n    dist_tot = {}\n    for r in frappe.db.sql(\"select parent, month, percentage_allocation from `tabMonthly Distribution Percentage`\", as_dict=True):\n        dist[(r.parent, (r.month or \"\").strip().lower())] = frappe.utils.flt(r.percentage_allocation)\n        dist_tot[r.parent] = dist_tot.get(r.parent, 0.0) + frappe.utils.flt(r.percentage_allocation)\n    trows = []\n    if fy_map:\n        trows = frappe.db.sql(\"\"\"select parent sp, item_group, fiscal_year, target_amount, distribution_id\n                                 from `tabTarget Detail` where parenttype='Sales Person' and fiscal_year in %(fy)s\"\"\",\n                              {\"fy\": tuple(fy_map.keys())}, as_dict=True)\n    has_root = {}\n    for r in trows:\n        if r.item_group == root_ig:\n            has_root[(r.sp, r.fiscal_year)] = 1\n    TGT = {}\n    for r in trows:\n        if has_root.get((r.sp, r.fiscal_year)) and r.item_group != root_ig:\n            continue\n        fy = fy_map[r.fiscal_year]\n        ms = frappe.utils.getdate(fy.year_start_date)\n        amt = 0.0\n        for i in range(12):\n            m_start = frappe.utils.add_months(ms, i)\n            m_end = frappe.utils.get_last_day(m_start)\n            a = m_start if m_start > fdate else fdate\n            b = m_end if m_end < tdate else tdate\n            if a > b:\n                continue\n            frac = (frappe.utils.date_diff(b, a) + 1) * 1.0 / (frappe.utils.date_diff(m_end, m_start) + 1)\n            pct = 100.0 / 12\n            if r.distribution_id:\n                pct = dist.get((r.distribution_id, MONTHS[m_start.month - 1]), 0.0) * 100.0 / (dist_tot.get(r.distribution_id) or 100.0)\n            amt = amt + frappe.utils.flt(r.target_amount) * pct / 100.0 * frac\n        TGT[r.sp] = TGT.get(r.sp, 0.0) + amt\n\n    # booked (SO) and billed (SI) per Sales Person - credited by the Sales Team on the SO / SI, split by Contribution %\n    BK = {}\n    for r in frappe.db.sql(\"\"\"select ifnull(st.sales_person,'') sp, sum(so.base_net_total * ifnull(st.allocated_percentage,100) / 100) amt\n                              from `tabSales Order` so left join `tabSales Team` st on st.parenttype='Sales Order' and st.parent=so.name\n                              where so.docstatus=1 and so.transaction_date between %(f)s and %(t)s\n                              group by ifnull(st.sales_person,'')\"\"\", p, as_dict=True):\n        BK[r.sp or UNASSIGNED] = frappe.utils.flt(r.amt)\n    BL = {}\n    for r in frappe.db.sql(\"\"\"select ifnull(st.sales_person,'') sp, sum(si.base_net_total * ifnull(st.allocated_percentage,100) / 100) amt\n                              from `tabSales Invoice` si left join `tabSales Team` st on st.parenttype='Sales Invoice' and st.parent=si.name\n                              where si.docstatus=1 and si.posting_date between %(f)s and %(t)s\n                              group by ifnull(st.sales_person,'')\"\"\", p, as_dict=True):\n        BL[r.sp or UNASSIGNED] = frappe.utils.flt(r.amt)\n    total_billed = sum([BL[k] for k in BL])      # company turnover, all Sales Persons + Unassigned\n    for k in list(TGT.keys()) + list(BK.keys()) + list(BL.keys()):\n        P.setdefault(k, {\"leads\": 0, \"quoted\": 0, \"dead\": 0, \"conv_lead\": 0, \"prep\": 0, \"revs\": 0,\n                         \"revised\": 0, \"conv\": 0, \"val\": 0.0})\n\n    columns = [\n        {\"fieldname\": \"person\", \"label\": \"Sales Person\", \"fieldtype\": \"Link\", \"options\": \"Sales Person\", \"width\": 170},\n        {\"fieldname\": \"person_name\", \"label\": \"Employee Name\", \"fieldtype\": \"Data\", \"width\": 210},\n        {\"fieldname\": \"leads\", \"label\": \"Leads Owned\", \"fieldtype\": \"Int\", \"width\": 105},\n        {\"fieldname\": \"quoted\", \"label\": \"Leads Quoted\", \"fieldtype\": \"Int\", \"width\": 105},\n        {\"fieldname\": \"dead\", \"label\": \"Not Relevant / Junk\", \"fieldtype\": \"Int\", \"width\": 130},\n        {\"fieldname\": \"conv_lead\", \"label\": \"Leads Converted\", \"fieldtype\": \"Int\", \"width\": 120},\n        {\"fieldname\": \"prep\", \"label\": \"Quotations Prepared\", \"fieldtype\": \"Int\", \"width\": 140},\n        {\"fieldname\": \"revised\", \"label\": \"Quotations Revised\", \"fieldtype\": \"Int\", \"width\": 135},\n        {\"fieldname\": \"revs\", \"label\": \"Revisions Made\", \"fieldtype\": \"Int\", \"width\": 115},\n        {\"fieldname\": \"conv\", \"label\": \"Converted to Order\", \"fieldtype\": \"Int\", \"width\": 135},\n        {\"fieldname\": \"conv_pct\", \"label\": \"Conversion %\", \"fieldtype\": \"Percent\", \"width\": 110},\n        {\"fieldname\": \"val\", \"label\": \"Order Value (from Quotations)\", \"fieldtype\": \"Currency\", \"width\": 190},\n        {\"fieldname\": \"target\", \"label\": \"Target\", \"fieldtype\": \"Currency\", \"width\": 140},\n        {\"fieldname\": \"booked\", \"label\": \"Order Value (SO)\", \"fieldtype\": \"Currency\", \"width\": 145},\n        {\"fieldname\": \"achievement\", \"label\": \"Achievement %\", \"fieldtype\": \"Percent\", \"width\": 115},\n        {\"fieldname\": \"billed\", \"label\": \"Turnover (SI)\", \"fieldtype\": \"Currency\", \"width\": 140},\n        {\"fieldname\": \"turnover_pct\", \"label\": \"Turnover Contribution %\", \"fieldtype\": \"Percent\", \"width\": 165},\n    ]\n    for k in P:\n        if person and k != person:\n            continue\n        v = P[k]\n        result.append({\n            \"person\": None if k == UNASSIGNED else k, \"person_name\": users.get(k, k),\n            \"leads\": v[\"leads\"], \"quoted\": v[\"quoted\"], \"dead\": v[\"dead\"], \"conv_lead\": v[\"conv_lead\"],\n            \"prep\": v[\"prep\"], \"revised\": v[\"revised\"], \"revs\": v[\"revs\"], \"conv\": v[\"conv\"],\n            \"conv_pct\": round(v[\"conv\"] * 100.0 / v[\"prep\"], 1) if v[\"prep\"] else 0, \"val\": v[\"val\"],\n            \"target\": round(TGT.get(k, 0.0), 2), \"booked\": BK.get(k, 0.0),\n            \"achievement\": round(BK.get(k, 0.0) * 100.0 / TGT[k], 1) if TGT.get(k) else None,\n            \"billed\": BL.get(k, 0.0),\n            \"turnover_pct\": round(BL.get(k, 0.0) * 100.0 / total_billed, 2) if total_billed else 0,\n        })\n    result = sorted(result, key=lambda r: (r[\"person\"] is not None, r[\"target\"], r[\"booked\"], r[\"prep\"]), reverse=True)\n    named = [r for r in result if r[\"person\"] and (r[\"target\"] or r[\"booked\"])]\n    chart = {\n        \"data\": {\n            \"labels\": [r[\"person\"] for r in named],\n            \"datasets\": [\n                {\"name\": \"Target (Rs Cr)\", \"values\": [round(r[\"target\"] / 10000000.0, 2) for r in named]},\n                {\"name\": \"Order Value SO (Rs Cr)\", \"values\": [round(r[\"booked\"] / 10000000.0, 2) for r in named]},\n            ],\n        },\n        \"type\": \"bar\",\n        \"title\": \"Target vs Order Value (Rs Crore)\",\n        \"valuesOverPoints\": 1,\n        \"colors\": [\"#A0AEC0\", \"#2F855A\"],\n    }\n\n# ================= PARTY-WISE =================\nelif view == \"Party-wise\":\n    G = {}\n    for c in ch:\n        if person and person not in c[\"sps\"]:\n            continue\n        k = c[\"party_type\"] + \"::\" + c[\"party\"]\n        if k not in G:\n            G[k] = {\"party_type\": c[\"party_type\"], \"party\": c[\"party\"], \"party_name\": c[\"party_name\"],\n                    \"quotes\": 0, \"revised\": 0, \"revs\": 0, \"conv\": 0, \"val\": 0.0, \"by\": [],\n                    \"revised_list\": [], \"latest\": c[\"latest\"], \"latest_status\": c[\"latest_status\"], \"ld\": c[\"date\"]}\n        g = G[k]\n        g[\"quotes\"] = g[\"quotes\"] + 1\n        g[\"revs\"] = g[\"revs\"] + c[\"revisions\"]\n        if c[\"revisions\"]:\n            g[\"revised\"] = g[\"revised\"] + 1\n            g[\"revised_list\"].append(c[\"root\"] + \" (\" + str(c[\"revisions\"]) + \")\")\n        g[\"conv\"] = g[\"conv\"] + c[\"converted\"]\n        g[\"val\"] = g[\"val\"] + c[\"order_value\"]\n        for sp in c[\"sps\"]:\n            if users.get(sp, sp) not in g[\"by\"]:\n                g[\"by\"].append(users.get(sp, sp))\n        if c[\"date\"] >= g[\"ld\"]:\n            g[\"ld\"] = c[\"date\"]\n            g[\"latest\"] = c[\"latest\"]\n            g[\"latest_status\"] = c[\"latest_status\"]\n    columns = [\n        {\"fieldname\": \"party_type\", \"label\": \"Party Type\", \"fieldtype\": \"Data\", \"width\": 90},\n        {\"fieldname\": \"party\", \"label\": \"Party\", \"fieldtype\": \"Dynamic Link\", \"options\": \"party_type\", \"width\": 160},\n        {\"fieldname\": \"party_name\", \"label\": \"Party Name\", \"fieldtype\": \"Data\", \"width\": 220},\n        {\"fieldname\": \"quotes\", \"label\": \"Quotations\", \"fieldtype\": \"Int\", \"width\": 95},\n        {\"fieldname\": \"revised\", \"label\": \"Quotations Revised\", \"fieldtype\": \"Int\", \"width\": 135},\n        {\"fieldname\": \"revs\", \"label\": \"Total Revisions\", \"fieldtype\": \"Int\", \"width\": 115},\n        {\"fieldname\": \"revised_list\", \"label\": \"Revised (original: no. of revisions)\", \"fieldtype\": \"Data\", \"width\": 260},\n        {\"fieldname\": \"conv\", \"label\": \"Converted to Order\", \"fieldtype\": \"Int\", \"width\": 135},\n        {\"fieldname\": \"val\", \"label\": \"Order Value\", \"fieldtype\": \"Currency\", \"width\": 130},\n        {\"fieldname\": \"latest\", \"label\": \"Latest Quotation\", \"fieldtype\": \"Link\", \"options\": \"Quotation\", \"width\": 170},\n        {\"fieldname\": \"latest_status\", \"label\": \"Latest Status\", \"fieldtype\": \"Data\", \"width\": 110},\n        {\"fieldname\": \"by\", \"label\": \"Prepared By\", \"fieldtype\": \"Data\", \"width\": 180},\n    ]\n    for k in G:\n        g = G[k]\n        result.append({\n            \"party_type\": g[\"party_type\"], \"party\": g[\"party\"], \"party_name\": g[\"party_name\"],\n            \"quotes\": g[\"quotes\"], \"revised\": g[\"revised\"], \"revs\": g[\"revs\"],\n            \"revised_list\": \", \".join(g[\"revised_list\"]), \"conv\": g[\"conv\"], \"val\": g[\"val\"],\n            \"latest\": g[\"latest\"], \"latest_status\": g[\"latest_status\"], \"by\": \", \".join(g[\"by\"]),\n        })\n    result = sorted(result, key=lambda r: (r[\"revs\"], r[\"quotes\"], r[\"val\"]), reverse=True)\n\n# ================= REVISION DETAIL =================\nelse:\n    columns = [\n        {\"fieldname\": \"root\", \"label\": \"Original Quotation\", \"fieldtype\": \"Link\", \"options\": \"Quotation\", \"width\": 170},\n        {\"fieldname\": \"date\", \"label\": \"Date\", \"fieldtype\": \"Date\", \"width\": 100},\n        {\"fieldname\": \"party_type\", \"label\": \"Party Type\", \"fieldtype\": \"Data\", \"width\": 90},\n        {\"fieldname\": \"party\", \"label\": \"Party\", \"fieldtype\": \"Dynamic Link\", \"options\": \"party_type\", \"width\": 160},\n        {\"fieldname\": \"party_name\", \"label\": \"Party Name\", \"fieldtype\": \"Data\", \"width\": 220},\n        {\"fieldname\": \"prepared_by\", \"label\": \"Prepared By\", \"fieldtype\": \"Data\", \"width\": 160},\n        {\"fieldname\": \"revisions\", \"label\": \"Revisions\", \"fieldtype\": \"Int\", \"width\": 90},\n        {\"fieldname\": \"revised_by\", \"label\": \"Revised By\", \"fieldtype\": \"Data\", \"width\": 180},\n        {\"fieldname\": \"latest\", \"label\": \"Latest Version\", \"fieldtype\": \"Link\", \"options\": \"Quotation\", \"width\": 170},\n        {\"fieldname\": \"latest_status\", \"label\": \"Latest Status\", \"fieldtype\": \"Data\", \"width\": 110},\n        {\"fieldname\": \"converted\", \"label\": \"Converted\", \"fieldtype\": \"Check\", \"width\": 90},\n        {\"fieldname\": \"sales_orders\", \"label\": \"Sales Order(s)\", \"fieldtype\": \"Data\", \"width\": 170},\n        {\"fieldname\": \"order_value\", \"label\": \"Order Value\", \"fieldtype\": \"Currency\", \"width\": 130},\n    ]\n    for c in ch:\n        if not c[\"revisions\"]:\n            continue\n        rev_users = []\n        rev_sps = []\n        for d in c[\"rev_docs\"]:\n            for sp in d[1]:\n                if sp not in rev_sps:\n                    rev_sps.append(sp)\n                if users.get(sp, sp) not in rev_users:\n                    rev_users.append(users.get(sp, sp))\n        if person and person not in c[\"sps\"] and person not in rev_sps:\n            continue\n        result.append({\n            \"root\": c[\"root\"], \"date\": c[\"date\"], \"party_type\": c[\"party_type\"], \"party\": c[\"party\"],\n            \"party_name\": c[\"party_name\"], \"prepared_by\": \", \".join([users.get(sp, sp) for sp in c[\"sps\"]]),\n            \"revisions\": c[\"revisions\"], \"revised_by\": \", \".join(rev_users), \"latest\": c[\"latest\"],\n            \"latest_status\": c[\"latest_status\"], \"converted\": c[\"converted\"],\n            \"sales_orders\": c[\"sales_orders\"], \"order_value\": c[\"order_value\"],\n        })\n    result = sorted(result, key=lambda r: (r[\"revisions\"], str(r[\"date\"])), reverse=True)\n\n# ---------------- summary cards (respect filters) ----------------\nsel = [c for c in ch if not person or person in c[\"sps\"]]\nsel_leads = [l for l in leads if not person or l.sales_person == person]\nn_prep = len(sel)\nn_rev = len([c for c in sel if c[\"revisions\"]])\nn_conv = len([c for c in sel if c[\"converted\"]])\nsummary = [\n    {\"value\": len(sel_leads), \"label\": \"Leads\", \"datatype\": \"Int\", \"indicator\": \"Blue\"},\n    {\"value\": n_prep, \"label\": \"Quotations Prepared\", \"datatype\": \"Int\", \"indicator\": \"Blue\"},\n    {\"value\": n_rev, \"label\": \"Quotations Revised\", \"datatype\": \"Int\", \"indicator\": \"Orange\"},\n    {\"value\": n_conv, \"label\": \"Converted to Order\", \"datatype\": \"Int\", \"indicator\": \"Green\"},\n    {\"value\": round(n_conv * 100.0 / n_prep, 1) if n_prep else 0, \"label\": \"Conversion %\", \"datatype\": \"Percent\", \"indicator\": \"Green\"},\n    {\"value\": sum([c[\"order_value\"] for c in sel]), \"label\": \"Order Value (from Quotations)\", \"datatype\": \"Currency\", \"indicator\": \"Green\"},\n]\n\nif view == \"Person-wise\":\n    s_t = sum([r[\"target\"] for r in result])\n    s_b = sum([r[\"booked\"] for r in result])\n    summary.append({\"value\": s_t, \"label\": \"Target\", \"datatype\": \"Currency\", \"indicator\": \"Blue\"})\n    summary.append({\"value\": s_b, \"label\": \"Order Value (SO)\", \"datatype\": \"Currency\", \"indicator\": \"Green\"})\n    summary.append({\"value\": round(s_b * 100.0 / s_t, 1) if s_t else 0, \"label\": \"Achievement %\", \"datatype\": \"Percent\",\n                    \"indicator\": \"Green\" if s_t and s_b >= s_t else \"Red\"})\n    summary.append({\"value\": sum([r[\"billed\"] for r in result]), \"label\": \"Turnover (SI)\", \"datatype\": \"Currency\",\n                    \"indicator\": \"Green\"})\n\ndata = [columns, result, None, chart, summary]\n",
+  "report_type": "Script Report",
+  "roles": [
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Sales User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": "frappe.query_reports[\"Sales Person Performance\"] = {\n    filters: [\n        {\n            fieldname: \"from_date\", label: __(\"From Date\"), fieldtype: \"Date\", reqd: 1,\n            default: frappe.defaults.get_user_default(\"year_start_date\") || frappe.datetime.year_start(),\n        },\n        { fieldname: \"to_date\", label: __(\"To Date\"), fieldtype: \"Date\", reqd: 1, default: frappe.datetime.get_today() },\n        {\n            fieldname: \"sales_person\", label: __(\"Sales Person\"), fieldtype: \"Link\", options: \"Sales Person\",\n            get_query: () => ({ filters: { is_group: 0 } }),\n        },\n    ],\n};\n",
+  "json": null,
+  "letter_head": null,
+  "modified": "2026-11-23 08:29:53.005068",
+  "module": "Karadani Custom",
+  "name": "Sales Person Performance",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Sales Order",
+  "reference_report": null,
+  "report_name": "Sales Person Performance",
+  "report_script": "# Sales Person Performance - Script Report (non-standard, Frappe safe_exec sandbox)\n# Every metric is credited to the Sales Person on its own document (no Quotation->SO->SI links used).\nf = filters\np = {\"f\": f.get(\"from_date\"), \"t\": f.get(\"to_date\")}\nonly_sp = f.get(\"sales_person\")\n\nM = {}\nKEYS = [\"leads\", \"opps\", \"quotes\", \"revs\", \"custs\", \"sos\", \"booked\", \"billed\"]\n\nlead_rows = frappe.db.sql(\"\"\"select ifnull(sales_person,'') sp, count(*) n from `tabLead`\n                             where date(creation) between %(f)s and %(t)s group by ifnull(sales_person,'')\"\"\", p, as_dict=True)\nopp_rows = frappe.db.sql(\"\"\"select ifnull(sales_person,'') sp, count(*) n from `tabOpportunity`\n                            where date(creation) between %(f)s and %(t)s group by ifnull(sales_person,'')\"\"\", p, as_dict=True)\nquote_rows = frappe.db.sql(\"\"\"select ifnull(st.sales_person,'') sp, count(distinct q.name) n\n                              from `tabQuotation` q left join `tabSales Team` st on st.parenttype='Quotation' and st.parent=q.name\n                              where q.docstatus>=1 and ifnull(q.amended_from,'')='' and q.transaction_date between %(f)s and %(t)s\n                              group by ifnull(st.sales_person,'')\"\"\", p, as_dict=True)\nrev_rows = frappe.db.sql(\"\"\"select ifnull(st.sales_person,'') sp, count(distinct q.name) n\n                            from `tabQuotation` q left join `tabSales Team` st on st.parenttype='Quotation' and st.parent=q.name\n                            where q.docstatus>=1 and ifnull(q.amended_from,'')!='' and q.transaction_date between %(f)s and %(t)s\n                            group by ifnull(st.sales_person,'')\"\"\", p, as_dict=True)\nso_rows = frappe.db.sql(\"\"\"select ifnull(st.sales_person,'') sp, count(distinct so.customer) custs, count(distinct so.name) sos,\n                                  sum(so.base_net_total * ifnull(st.allocated_percentage,100) / 100) amt\n                           from `tabSales Order` so left join `tabSales Team` st on st.parenttype='Sales Order' and st.parent=so.name\n                           where so.docstatus=1 and so.transaction_date between %(f)s and %(t)s\n                           group by ifnull(st.sales_person,'')\"\"\", p, as_dict=True)\nsi_rows = frappe.db.sql(\"\"\"select ifnull(st.sales_person,'') sp,\n                                  sum(si.base_net_total * ifnull(st.allocated_percentage,100) / 100) amt\n                           from `tabSales Invoice` si left join `tabSales Team` st on st.parenttype='Sales Invoice' and st.parent=si.name\n                           where si.docstatus=1 and si.posting_date between %(f)s and %(t)s\n                           group by ifnull(st.sales_person,'')\"\"\", p, as_dict=True)\n\npersons = frappe.db.sql(\"\"\"select sp.name, sp.employee, sp.enabled, e.employee_name, e.status\n                           from `tabSales Person` sp left join `tabEmployee` e on e.name=sp.employee\n                           where sp.is_group=0\"\"\", as_dict=True)\nfor s in persons:\n    M[s.name] = {\"leads\": 0, \"opps\": 0, \"quotes\": 0, \"revs\": 0, \"custs\": 0, \"sos\": 0, \"booked\": 0.0, \"billed\": 0.0,\n                 \"employee\": s.employee, \"employee_name\": s.employee_name, \"status\": s.status, \"enabled\": s.enabled}\n\nfor src in [[lead_rows, \"leads\", \"n\"], [opp_rows, \"opps\", \"n\"], [quote_rows, \"quotes\", \"n\"], [rev_rows, \"revs\", \"n\"],\n            [so_rows, \"custs\", \"custs\"], [so_rows, \"sos\", \"sos\"], [so_rows, \"booked\", \"amt\"], [si_rows, \"billed\", \"amt\"]]:\n    for r in src[0]:\n        k = r.sp\n        if k not in M:\n            M[k] = {\"leads\": 0, \"opps\": 0, \"quotes\": 0, \"revs\": 0, \"custs\": 0, \"sos\": 0, \"booked\": 0.0, \"billed\": 0.0,\n                    \"employee\": None, \"employee_name\": None, \"status\": None, \"enabled\": 1}\n        m = M[k]\n        m[src[1]] = m[src[1]] + frappe.utils.flt(r.get(src[2]))\n\n# ---------------- targets (Sales Person > Sales Person Targets), prorated to the filter period ----------------\n# Monthly Distribution on the target row decides each month's share (else 1/12); a partially covered month\n# counts by days. If a person has a row for the root Item Group in a fiscal year, only that row is used\n# (avoids double counting when item-group rows are also entered); otherwise their rows are summed.\nfdate = frappe.utils.getdate(p[\"f\"])\ntdate = frappe.utils.getdate(p[\"t\"])\nMONTHS = [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\", \"august\", \"september\", \"october\", \"november\", \"december\"]\nroot_ig = frappe.db.sql(\"select name from `tabItem Group` where ifnull(parent_item_group,'')=''\")\nroot_ig = root_ig[0][0] if root_ig else \"All Item Groups\"\nfys = frappe.db.sql(\"\"\"select name, year_start_date, year_end_date from `tabFiscal Year`\n                       where year_start_date <= %(t)s and year_end_date >= %(f)s\"\"\", p, as_dict=True)\nfy_map = {}\nfor fy in fys:\n    fy_map[fy.name] = fy\ndist = {}\ndist_tot = {}\nfor r in frappe.db.sql(\"select parent, month, percentage_allocation from `tabMonthly Distribution Percentage`\", as_dict=True):\n    dist[(r.parent, (r.month or \"\").strip().lower())] = frappe.utils.flt(r.percentage_allocation)\n    dist_tot[r.parent] = dist_tot.get(r.parent, 0.0) + frappe.utils.flt(r.percentage_allocation)\ntrows = []\nif fy_map:\n    trows = frappe.db.sql(\"\"\"select parent sp, item_group, fiscal_year, target_amount, distribution_id\n                             from `tabTarget Detail` where parenttype='Sales Person' and fiscal_year in %(fy)s\"\"\",\n                          {\"fy\": tuple(fy_map.keys())}, as_dict=True)\nhas_root = {}\nfor r in trows:\n    if r.item_group == root_ig:\n        has_root[(r.sp, r.fiscal_year)] = 1\nTGT = {}\nfor r in trows:\n    if has_root.get((r.sp, r.fiscal_year)) and r.item_group != root_ig:\n        continue\n    fy = fy_map[r.fiscal_year]\n    ms = frappe.utils.getdate(fy.year_start_date)\n    amt = 0.0\n    for i in range(12):\n        m_start = frappe.utils.add_months(ms, i)\n        m_end = frappe.utils.get_last_day(m_start)\n        a = m_start if m_start > fdate else fdate\n        b = m_end if m_end < tdate else tdate\n        if a > b:\n            continue\n        frac = (frappe.utils.date_diff(b, a) + 1) * 1.0 / (frappe.utils.date_diff(m_end, m_start) + 1)\n        pct = 100.0 / 12\n        if r.distribution_id:\n            pct = dist.get((r.distribution_id, MONTHS[m_start.month - 1]), 0.0) * 100.0 / (dist_tot.get(r.distribution_id) or 100.0)\n        amt = amt + frappe.utils.flt(r.target_amount) * pct / 100.0 * frac\n    TGT[r.sp] = TGT.get(r.sp, 0.0) + amt\n\nfor k in TGT:\n    if k not in M:\n        M[k] = {\"leads\": 0, \"opps\": 0, \"quotes\": 0, \"revs\": 0, \"custs\": 0, \"sos\": 0, \"booked\": 0.0, \"billed\": 0.0,\n                \"employee\": None, \"employee_name\": k, \"status\": None, \"enabled\": 1}\n\ntotal_billed = sum([frappe.utils.flt(r.amt) for r in si_rows])   # company turnover (all persons + unassigned)\ntotal_booked = sum([frappe.utils.flt(r.amt) for r in so_rows])\n\ncolumns = [\n    {\"fieldname\": \"sales_person\", \"label\": \"Sales Person\", \"fieldtype\": \"Link\", \"options\": \"Sales Person\", \"width\": 150},\n    {\"fieldname\": \"employee\", \"label\": \"Employee\", \"fieldtype\": \"Link\", \"options\": \"Employee\", \"width\": 90},\n    {\"fieldname\": \"employee_name\", \"label\": \"Employee Name\", \"fieldtype\": \"Data\", \"width\": 190},\n    {\"fieldname\": \"status\", \"label\": \"Status\", \"fieldtype\": \"Data\", \"width\": 65},\n    {\"fieldname\": \"leads\", \"label\": \"Leads\", \"fieldtype\": \"Int\", \"width\": 70},\n    {\"fieldname\": \"opps\", \"label\": \"Opportunities\", \"fieldtype\": \"Int\", \"width\": 100},\n    {\"fieldname\": \"quotes\", \"label\": \"Quotations Prepared\", \"fieldtype\": \"Int\", \"width\": 130},\n    {\"fieldname\": \"revs\", \"label\": \"Quotations Revised\", \"fieldtype\": \"Int\", \"width\": 125},\n    {\"fieldname\": \"custs\", \"label\": \"Customers Converted\", \"fieldtype\": \"Int\", \"width\": 135},\n    {\"fieldname\": \"sos\", \"label\": \"Sales Orders\", \"fieldtype\": \"Int\", \"width\": 95},\n    {\"fieldname\": \"target\", \"label\": \"Target\", \"fieldtype\": \"Currency\", \"width\": 140},\n    {\"fieldname\": \"booked\", \"label\": \"Booked Amount (SO)\", \"fieldtype\": \"Currency\", \"width\": 145},\n    {\"fieldname\": \"achievement\", \"label\": \"Achievement %\", \"fieldtype\": \"Percent\", \"width\": 115},\n    {\"fieldname\": \"billed\", \"label\": \"Billed Amount (SI)\", \"fieldtype\": \"Currency\", \"width\": 145},\n    {\"fieldname\": \"turnover_pct\", \"label\": \"Turnover Contribution %\", \"fieldtype\": \"Percent\", \"width\": 160},\n]\n\ndata_rows = []\nfor k in M:\n    m = M[k]\n    if only_sp and k != only_sp:\n        continue\n    total = m[\"leads\"] + m[\"opps\"] + m[\"quotes\"] + m[\"revs\"] + m[\"sos\"]\n    tg = TGT.get(k, 0.0)\n    if not total and not m[\"booked\"] and not m[\"billed\"] and not tg and not m[\"enabled\"]:\n        continue\n    data_rows.append({\n        \"sales_person\": k or None, \"employee\": m[\"employee\"],\n        \"employee_name\": m[\"employee_name\"] if k else \"Unassigned (no Sales Person on document)\",\n        \"status\": m[\"status\"], \"leads\": int(m[\"leads\"]), \"opps\": int(m[\"opps\"]), \"quotes\": int(m[\"quotes\"]),\n        \"revs\": int(m[\"revs\"]), \"custs\": int(m[\"custs\"]), \"sos\": int(m[\"sos\"]),\n        \"target\": round(tg, 2), \"booked\": m[\"booked\"],\n        \"achievement\": round(m[\"booked\"] * 100.0 / tg, 1) if tg else None,\n        \"billed\": m[\"billed\"],\n        \"turnover_pct\": round(m[\"billed\"] * 100.0 / total_billed, 2) if total_billed else 0,\n    })\ndata_rows = sorted(data_rows, key=lambda r: (r[\"sales_person\"] is None, -r[\"target\"], -r[\"booked\"], -r[\"quotes\"]))\n\n# true distinct customers (a customer shared between two people counts once here)\ncust_cond = \"\"\ncust_p = {\"f\": p[\"f\"], \"t\": p[\"t\"], \"sp\": only_sp}\nif only_sp:\n    cust_cond = \" and exists(select 1 from `tabSales Team` st where st.parenttype='Sales Order' and st.parent=so.name and st.sales_person=%(sp)s)\"\ndistinct_custs = frappe.db.sql(\"select count(distinct so.customer) from `tabSales Order` so where so.docstatus=1 \"\n                               \"and so.transaction_date between %(f)s and %(t)s\" + cust_cond, cust_p)[0][0]\n\nq_cond = \"\"\nif only_sp:\n    q_cond = \" and exists(select 1 from `tabSales Team` st where st.parenttype='Quotation' and st.parent=q.name and st.sales_person=%(sp)s)\"\ndistinct_quotes = frappe.db.sql(\"select count(*) from `tabQuotation` q where q.docstatus>=1 and ifnull(q.amended_from,'')='' \"\n                                \"and q.transaction_date between %(f)s and %(t)s\" + q_cond, cust_p)[0][0]\ndistinct_revs = frappe.db.sql(\"select count(*) from `tabQuotation` q where q.docstatus>=1 and ifnull(q.amended_from,'')!='' \"\n                              \"and q.transaction_date between %(f)s and %(t)s\" + q_cond, cust_p)[0][0]\n\ns_target = sum([r[\"target\"] for r in data_rows])\ns_booked = sum([r[\"booked\"] for r in data_rows])\ns_billed = sum([r[\"billed\"] for r in data_rows])\nsummary = [\n    {\"value\": sum([r[\"leads\"] for r in data_rows]), \"label\": \"Leads\", \"datatype\": \"Int\", \"indicator\": \"Blue\"},\n    {\"value\": sum([r[\"opps\"] for r in data_rows]), \"label\": \"Opportunities\", \"datatype\": \"Int\", \"indicator\": \"Blue\"},\n    {\"value\": distinct_quotes, \"label\": \"Quotations Prepared (distinct)\", \"datatype\": \"Int\", \"indicator\": \"Blue\"},\n    {\"value\": distinct_revs, \"label\": \"Quotations Revised (distinct)\", \"datatype\": \"Int\", \"indicator\": \"Orange\"},\n    {\"value\": distinct_custs, \"label\": \"Customers Converted (distinct)\", \"datatype\": \"Int\", \"indicator\": \"Green\"},\n    {\"value\": s_target, \"label\": \"Target\", \"datatype\": \"Currency\", \"indicator\": \"Blue\"},\n    {\"value\": s_booked, \"label\": \"Booked (SO)\", \"datatype\": \"Currency\", \"indicator\": \"Green\"},\n    {\"value\": round(s_booked * 100.0 / s_target, 1) if s_target else 0, \"label\": \"Achievement %\", \"datatype\": \"Percent\",\n     \"indicator\": \"Green\" if s_target and s_booked >= s_target else \"Red\"},\n    {\"value\": s_billed, \"label\": \"Billed (SI) / Turnover\", \"datatype\": \"Currency\", \"indicator\": \"Green\"},\n]\nnamed = [r for r in data_rows if r[\"sales_person\"] and (r[\"target\"] or r[\"booked\"])]\nchart = {\n    \"data\": {\n        \"labels\": [r[\"sales_person\"] for r in named],\n        \"datasets\": [{\"name\": \"Target (Rs Cr)\", \"values\": [round(r[\"target\"] / 10000000.0, 2) for r in named]},\n                     {\"name\": \"Order Value SO (Rs Cr)\", \"values\": [round(r[\"booked\"] / 10000000.0, 2) for r in named]}],\n    },\n    \"type\": \"bar\",\n    \"title\": \"Target vs Order Value (Rs Crore)\",\n    \"valuesOverPoints\": 1,\n    \"colors\": [\"#A0AEC0\", \"#2F855A\"],\n}\ndata = [columns, data_rows, None, chart, summary]\n",
+  "report_type": "Script Report",
+  "roles": [
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Sales User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[],\"fields\":[[\"name\",\"Lead\"],[\"docstatus\",\"Lead\"],[\"title\",\"Lead\"],[\"custom_lead_gen_date\",\"Lead\"],[\"modified\",\"Lead\"],[\"custom_enq_for\",\"Lead\"],[\"status\",\"Lead\"],[\"email_id\",\"Lead\"],[\"mobile_no\",\"Lead\"],[\"company_name\",\"Lead\"],[\"territory\",\"Lead\"],[\"utm_source\",\"Lead\"],[\"lead_owner\",\"Lead\"]],\"order_by\":\"`tabLead`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"title\":120,\"custom_lead_gen_date\":120,\"modified\":120,\"custom_enq_for\":120,\"status\":120,\"email_id\":120,\"mobile_no\":120,\"company_name\":120,\"territory\":120,\"utm_source\":120,\"lead_owner\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2026-05-06 09:38:30.038233",
+  "module": "Karadani Custom",
+  "name": "Custom Lead Details",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Lead",
+  "reference_report": null,
+  "report_name": "Custom Lead Details",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ }
+]

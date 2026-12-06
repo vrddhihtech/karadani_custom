@@ -256,3 +256,25 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# ---- Karadani customizations: exported with `bench export-fixtures`, reloaded on every migrate ----
+_M = [["module", "=", "Karadani Custom"]]
+fixtures = [
+    {"dt": "Custom Field", "filters": _M},
+    {"dt": "Property Setter", "filters": _M},
+    {"dt": "Server Script", "filters": _M},
+    {"dt": "Client Script", "filters": _M},
+    {"dt": "Report", "filters": _M},
+    {"dt": "Print Format", "filters": _M},
+    {"dt": "Notification", "filters": _M},
+    {"dt": "Number Card", "filters": _M},
+    {"dt": "DocType", "filters": [["name", "in", ["Appointment Attendee"]]]},
+    {"dt": "Letter Head", "filters": [["name", "in", ["Sales LH", "Purchase LH"]]]},
+    {"dt": "Custom DocPerm", "filters": [["parent", "in", [
+        "Address", "Blanket Order", "CRM Industry", "CRM Territory", "Industry Type",
+        "Item Attribute", "Letter Head", "Print Format", "Project Type",
+        "Purchase Taxes and Charges Template", "Sales Taxes and Charges Template",
+        "Email Account", "Notification", "Desktop Layout"]]]},
+]
+
+after_migrate = ["karadani_custom.setup.after_migrate"]
