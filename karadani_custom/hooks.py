@@ -268,7 +268,6 @@ fixtures = [
     {"dt": "Print Format", "filters": _M},
     {"dt": "Notification", "filters": _M},
     {"dt": "Number Card", "filters": _M},
-    {"dt": "DocType", "filters": [["name", "in", ["Appointment Attendee"]]]},
     {"dt": "Letter Head", "filters": [["name", "in", ["Sales LH", "Purchase LH"]]]},
     {"dt": "Custom DocPerm", "filters": [["parent", "in", [
         "Address", "Blanket Order", "CRM Industry", "CRM Territory", "Industry Type",
