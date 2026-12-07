@@ -2,6 +2,7 @@
  {
   "align": "Center",
   "content": "<div style=\"text-align: center;\">\n<img src=\"/files/KE-LH-HEADER.png\" alt=\"Purchase LH\"\nheight=\"\" style=\"height: px;\">\n</div>",
+  "custom_css": null,
   "disabled": 0,
   "docstatus": 0,
   "doctype": "Letter Head",
@@ -24,11 +25,12 @@
  },
  {
   "align": "Center",
-  "content": "<div style=\"text-align:center\">\n<img src=\"/files/KE-LH-HEADER.png\" alt=\"Sales LH\" height=\"\" style=\"height:px\">\n</div>",
+  "content": "<div style=\"text-align: center;\">\n<img src=\"/files/KE-LH-HEADER.png\" alt=\"Sales LH\"\nheight=\"\" style=\"height: px;\">\n</div>",
+  "custom_css": null,
   "disabled": 0,
   "docstatus": 0,
   "doctype": "Letter Head",
-  "footer": "<div style=\"text-align:center\">\n<img src=\"/files/KEPL-LH-Sales-Footer.jpg\" alt=\"Sales LH\" height=\"\" style=\"height:px\">\n</div>",
+  "footer": "<div style=\"text-align: center;\">\n<img src=\"/files/KEPL-LH-Sales-Footer.jpg\" alt=\"Sales LH\"\nheight=\"\" style=\"height: px;\">\n</div>",
   "footer_align": "Center",
   "footer_image": "/files/KEPL-LH-Sales-Footer.jpg",
   "footer_image_height": 0.0,
