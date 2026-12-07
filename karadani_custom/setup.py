@@ -21,4 +21,10 @@ def after_migrate():
     for name in DISABLE:
         if frappe.db.exists("Print Format", name) and not frappe.db.get_value("Print Format", name, "disabled"):
             frappe.db.set_value("Print Format", name, "disabled", 1, update_modified=False)
+    ensure_print_settings()
     frappe.db.commit()
+
+
+def ensure_print_settings():
+    # Print button sends the server-generated PDF, so letter head header/footer and fonts match the PDF
+    frappe.db.set_single_value("Print Settings", "print_generated_pdf", 1)
